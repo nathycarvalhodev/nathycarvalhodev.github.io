@@ -72,6 +72,36 @@ footer{text-align:center;color:var(--muted);padding:34px 18px;font-size:.92rem;b
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* efeitos */
+@keyframes heroGlow{0%,100%{opacity:.35;transform:translateX(-2%)}50%{opacity:.6;transform:translateX(2%)}}
+@keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hero::after{animation:heroGlow 7s ease-in-out infinite}
+.brand,.role{background-size:200% auto;animation:gradMove 6s ease infinite}
+.photo{animation:floaty 5s ease-in-out infinite;transition:box-shadow .35s}
+.photo:hover{box-shadow:0 0 0 6px rgba(168,85,247,.25),0 22px 55px rgba(147,51,234,.5)}
+.card,.project,.job,.pub{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.card:hover,.project:hover{transform:translateY(-6px);border-color:rgba(236,72,153,.55);box-shadow:0 24px 55px rgba(147,51,234,.35)}
+.project img{transition:transform .5s ease}
+.project:hover img{transform:scale(1.04)}
+.project{overflow:hidden}
+.btn{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 38px rgba(219,39,119,.45)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+.btn:hover::after{left:130%}
+.chip,.skill,li{transition:transform .2s ease,border-color .2s ease}
+.chip:hover,.skill:hover{transform:translateY(-3px) scale(1.04);border-color:var(--pink)}
+h2{position:relative;display:inline-block}
+h2::after{content:"";position:absolute;left:0;bottom:-6px;height:4px;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));transition:width .8s ease .15s}
+.reveal.visible h2::after,section.visible h2::after{width:100%}
+.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.32,1)}
+.job:hover{transform:translateX(6px)}
+.year{transition:transform .3s ease}
+.pub:hover .year{transform:rotate(-4deg) scale(1.07)}
+.whats{transition:color .2s}
+.whats:hover{color:var(--pink)}
+@media(prefers-reduced-motion:reduce){.hero::after,.brand,.role,.photo{animation:none}.card:hover,.project:hover,.btn:hover,.chip:hover,.skill:hover,.job:hover{transform:none}.project:hover img{transform:none}.btn::after{display:none}h2::after{transition:none;width:100%}}
 </style>
 </head>
 <body>
@@ -231,11 +261,6 @@ footer{text-align:center;color:var(--muted);padding:34px 18px;font-size:.92rem;b
 <h3 data-i18n="exp5_h">Residência Pedagógica CAPES</h3>
 <p data-i18n="exp5_p">Atuação em sala de aula na E.M. Gonçalves Dias, planejando e dando aulas de Ciências e Biologia com acompanhamento pedagógico.</p>
 </div>
-<div class="job">
-<span class="when" data-i18n="exp6_when">2019 a nov/2026</span>
-<h3>PURA / UFRJ</h3>
-<p data-i18n="exp6_p">Professora voluntária de Biologia em pré-universitário da UFRJ, ajudando estudantes a se prepararem para o vestibular.</p>
-</div>
 </div>
 </section>
 
@@ -349,7 +374,6 @@ exp2_when:"Nov/2024 a set/2025", exp2_p:"Estágio em desenvolvimento e automaç�
 exp3_when:"Fev/2024 a ago/2024", exp3_p:"Estágio na área de dados. Organizei, tratei e analisei dados para apoiar decisões da operação.",
 exp4_when:"Desde mai/2025", exp4_p:"Professora de Biologia em pré-vestibular, uma vez por semana à noite, às terças das 18h às 20h, com bolsa CPOP. No total, são mais de 6 anos de experiência em educação.",
 exp5_when:"Nov/2022 a abr/2024", exp5_h:"Residência Pedagógica CAPES", exp5_p:"Atuação em sala de aula na E.M. Gonçalves Dias, planejando e dando aulas de Ciências e Biologia com acompanhamento pedagógico.",
-exp6_when:"2019 a nov/2026", exp6_p:"Professora voluntária de Biologia em pré-universitário da UFRJ, ajudando estudantes a se prepararem para o vestibular.",
 edu_h:"Minha formação",
 edu1_h:"Licenciatura em Ciências Biológicas, UERJ", edu1_p:"Concluída em 15/12/2025. Meu TCC tirou nota 10,0 e tratou de bioinformática nas redes.",
 edu2_h:"Engenharia de Software, Estácio", edu2_p:"Estou no 8º período, com previsão de conclusão em 2027.",
@@ -405,7 +429,6 @@ exp2_when:"Nov/2024 to Sep/2025", exp2_p:"Internship in development and automati
 exp3_when:"Feb/2024 to Aug/2024", exp3_p:"Internship in the data area. I organized, cleaned and analyzed data to support operations decisions.",
 exp4_when:"Since May/2025", exp4_p:"Biology teacher in a college prep course, once a week at night, on Tuesdays from 6pm to 8pm, with a CPOP scholarship. In total, I have over 6 years of experience in education.",
 exp5_when:"Nov/2022 to Apr/2024", exp5_h:"CAPES Teaching Residency", exp5_p:"Classroom work at E.M. Gonçalves Dias, planning and teaching Science and Biology classes with pedagogical guidance.",
-exp6_when:"2019 to Nov/2026", exp6_p:"Volunteer Biology teacher in a UFRJ pre-university course, helping students prepare for entrance exams.",
 edu_h:"My education",
 edu1_h:"Degree in Biological Sciences, UERJ", edu1_p:"Completed on 15/12/2025. My final thesis received a 10.0 grade and covered bioinformatics on social networks.",
 edu2_h:"Software Engineering, Estácio", edu2_p:"I am in the 8th term, expected to graduate in 2027.",
