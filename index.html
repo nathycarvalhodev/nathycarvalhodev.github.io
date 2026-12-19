@@ -102,6 +102,15 @@ h2::after{content:"";position:absolute;left:0;bottom:-6px;height:4px;width:0;bor
 .whats{transition:color .2s}
 .whats:hover{color:var(--pink)}
 @media(prefers-reduced-motion:reduce){.hero::after,.brand,.role,.photo{animation:none}.card:hover,.project:hover,.btn:hover,.chip:hover,.skill:hover,.job:hover{transform:none}.project:hover img{transform:none}.btn::after{display:none}h2::after{transition:none;width:100%}}
+
+/* hover e toque */
+a:not(.btn){background-image:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .35s ease,color .2s}
+a:not(.btn):hover,a:not(.btn):active{background-size:100% 2px;color:var(--pink)}
+.card:active,.project:active{transform:translateY(-3px) scale(.995);border-color:rgba(236,72,153,.65);box-shadow:0 18px 44px rgba(147,51,234,.4)}
+.btn:active{transform:scale(.97)}
+.chip:active{transform:scale(1.06);border-color:var(--pink)}
+.controls button:active{transform:scale(.94)}
+@media(hover:none){.card,.project,.btn,.chip{-webkit-tap-highlight-color:transparent}}
 </style>
 </head>
 <body>
