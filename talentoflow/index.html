@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TalentoFlow | Recrutamento inteligente com automação e IA</title>
-<meta name="description" content="Sistema completo de recrutamento com entrega de currículo, triagem com IA, parecer estruturado, ranking e dashboard. Por Nathália Carvalho.">
+<meta name="description" content="Sistema completo de recrutamento com entrega de currículo, triagem com IA, fit cultural, banco de talentos, parecer estruturado, ranking e dashboard. Por Nathália Carvalho.">
 <style>
 :root{--bg:#f4f6ff;--surface:#ffffff;--surface2:#eef1ff;--text:#17203a;--muted:#5a6485;--border:#dbe1f5;--blue:#2563eb;--purple:#7c3aed;--pink:#db2777;--green:#059669;--amber:#d97706;--red:#dc2626;--shadow:0 10px 30px rgba(37,60,160,.12)}
 html[data-theme="dark"]{--bg:#0b1023;--surface:#141a33;--surface2:#1b2342;--text:#eef1ff;--muted:#a7b0d6;--border:#2a3560;--shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -97,6 +97,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:30px
 <a href="#vagas" data-i18n="navJobs">Vagas</a>
 <a href="#candidatura" data-i18n="navApply">Entregar currículo</a>
 <a href="#dashboard" data-i18n="navDash">Dashboard</a>
+<a href="#banco" data-i18n="navBank">Banco de talentos</a>
 <a href="#fluxo" data-i18n="navFlow">Fluxo de automação</a>
 <a href="#como" data-i18n="navHow">Como funciona</a>
 </nav>
@@ -108,7 +109,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:30px
 <div class="hero">
 <span class="badge" data-i18n="heroBadge">Recrutamento com automação e IA, de ponta a ponta</span>
 <h1 data-i18n="heroTitle">Do currículo entregue ao parecer pronto, <span class="grad">sem trabalho manual no meio</span></h1>
-<p data-i18n="heroText">O TalentoFlow recebe a candidatura, organiza o perfil da pessoa, compara com a vaga usando IA e entrega um parecer estruturado para quem recruta decidir com calma. Teste agora com dados fictícios.</p>
+<p data-i18n="heroText">O TalentoFlow recebe a candidatura, organiza o perfil da pessoa, compara competências e fit cultural com a vaga usando IA e entrega um parecer estruturado para quem recruta decidir com calma. Quem é bom e ainda não tem vaga fica guardado no banco de talentos, pronto para ser reaproveitado. Teste agora com dados fictícios.</p>
 <div class="flex" style="justify-content:center">
 <a class="btn btn-primary" href="#candidatura" data-i18n="heroCta1">Testar a entrega de currículo</a>
 <a class="btn btn-ghost" href="#fluxo" data-i18n="heroCta2">Ver o fluxo passo a passo</a>
@@ -127,7 +128,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:30px
 
 <section id="candidatura">
 <h2 data-i18n="applyTitle">Entregar currículo</h2>
-<p class="sub" data-i18n="applySub">Preencha como uma pessoa candidata de verdade. Ao enviar, a triagem roda na hora: deduplicação do perfil, leitura das competências, comparação com a vaga e parecer estruturado.</p>
+<p class="sub" data-i18n="applySub">Preencha como uma pessoa candidata de verdade. Ao enviar, a triagem roda na hora: deduplicação do perfil, leitura das competências, avaliação de fit cultural, comparação com a vaga e parecer estruturado. Se a pessoa for boa e a vaga não for a dela, o perfil entra no banco de talentos.</p>
 <div class="card">
 <form id="applyForm">
 <div class="row">
@@ -137,6 +138,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:30px
 <div class="field"><label for="fAvail" data-i18n="fAvail">Disponibilidade</label><select id="fAvail"><option>Imediata</option><option>Em 15 dias</option><option>Em 30 dias</option><option>Freelancer por projeto</option></select></div>
 </div>
 <div class="field"><label data-i18n="fSkills">Suas competências</label><div class="checks" id="skillChecks"></div></div>
+<div class="field"><label data-i18n="fCulture">Como você gosta de trabalhar</label><div class="checks" id="cultureChecks"></div><p class="muted" style="font-size:.85rem;margin-top:6px">Isso alimenta a avaliação de fit cultural do parecer. Não existe resposta certa, existe combinação com o jeito do time.</p></div>
 <div class="field"><label for="fResume" data-i18n="fResume">Resumo do currículo e portfólio</label>
 <textarea id="fResume" required placeholder="Conte sua experiência, projetos, ferramentas e resultados. Ex.: 3 anos com React e TypeScript, criei dashboard com automação n8n e integração com API REST..."></textarea></div>
 <div class="flex">
@@ -153,11 +155,24 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:30px
 <p class="sub" data-i18n="dashSub">Ranking por compatibilidade, funil do processo e histórico de cada perfil. A mesma pessoa nunca vira dois cadastros: o perfil é único e guarda todas as interações.</p>
 <div class="card" style="margin-bottom:18px;overflow-x:auto">
 <table><thead><tr>
-<th data-i18n="tCand">Pessoa candidata</th><th data-i18n="tJob">Vaga</th><th data-i18n="tScore">Compatibilidade</th><th data-i18n="tStage">Etapa</th><th data-i18n="tAction">Ação</th>
+<th data-i18n="tCand">Pessoa candidata</th><th data-i18n="tJob">Vaga</th><th data-i18n="tScore">Compatibilidade</th><th data-i18n="tFit">Fit cultural</th><th data-i18n="tStage">Etapa</th><th data-i18n="tAction">Ação</th>
 </tr></thead><tbody id="rankBody"></tbody></table>
 </div>
 <h3 style="margin-bottom:12px" data-i18n="funnelTitle">Funil do processo</h3>
 <div class="kanban" id="kanban"></div>
+</section>
+
+<section id="banco">
+<h2 data-i18n="bankTitle">Banco de talentos</h2>
+<p class="sub" data-i18n="bankSub">Pessoa boa sem vaga aberta não se perde. O perfil fica guardado com competências, fit cultural e histórico. Quando uma vaga nova abre, o fluxo busca no banco antes de divulgar, encontra quem combina e convida a pessoa de volta, sem novo cadastro.</p>
+<div class="card" style="margin-bottom:18px">
+<div class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<div class="field"><label for="bankSearch">Buscar no banco</label><input id="bankSearch" placeholder="Nome, competência ou área. Ex.: n8n"></div>
+<div class="field"><label for="bankJob">Comparar com a vaga</label><select id="bankJob"></select></div>
+</div>
+<p class="muted" id="bankHint" style="font-size:.9rem">A lista abaixo já vem ordenada pela combinação com a vaga escolhida. Abra uma vaga nova no fim da página e veja o fluxo sugerir quem já está no banco.</p>
+</div>
+<div class="grid" id="bankGrid"></div>
 </section>
 
 <section id="fluxo">
@@ -168,6 +183,8 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:30px
 <div class="card"><h3>🛡️ <span data-i18n="c1t">Deduplicação em camadas</span></h3><p class="muted" data-i18n="c1d">E-mail e telefone primeiro, similaridade de nome depois. Se a pessoa já existe, a nova candidatura entra no mesmo perfil, com histórico completo.</p></div>
 <div class="card"><h3>🧠 <span data-i18n="c2t">Agente de IA com saída validada</span></h3><p class="muted" data-i18n="c2d">O agente compara currículo e vaga e responde em JSON estruturado. O fluxo valida o formato antes de gravar e tenta de novo se vier quebrado.</p></div>
 <div class="card"><h3>📬 <span data-i18n="c3t">Parecer que chega pronto</span></h3><p class="muted" data-i18n="c3d">Relatório legível por e-mail para quem recruta, registro no banco e dashboard atualizado. Ninguém precisa copiar e colar nada.</p></div>
+<div class="card"><h3>🤝 <span data-i18n="c5t">Fit cultural no parecer</span></h3><p class="muted" data-i18n="c5d">Além das competências, o parecer avalia colaboração, autonomia, aprendizado, comunicação, foco em resultado e adaptabilidade, com score por critério para o RH decidir com contexto.</p></div>
+<div class="card"><h3>🌱 <span data-i18n="c6t">Banco de talentos vivo</span></h3><p class="muted" data-i18n="c6d">Quem combina com a empresa e ainda não tem vaga fica guardado. Vaga nova aberta dispara a busca no banco e o convite para reaproveitar o perfil.</p></div>
 <div class="card"><h3>🧾 <span data-i18n="c4t">Auditoria de cada execução</span></h3><p class="muted" data-i18n="c4d">Cada passagem pelo fluxo fica registrada com horário, etapa e resultado. Se algo falhar, dá para saber exatamente onde parou.</p></div>
 </div>
 <h3 style="margin:24px 0 10px" data-i18n="auditTitle">Registro de auditoria desta demonstração</h3>
@@ -175,20 +192,21 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:30px
 </section>
 
 <section id="como">
-<h2 data-i18n="howTitle">Como funciona, em quatro tempos</h2>
+<h2 data-i18n="howTitle">Como funciona, em cinco tempos</h2>
 <p class="sub" data-i18n="howSub">A jornada foi pensada para os dois lados: quem procura trabalho não repete cadastro, e quem recruta recebe decisão pronta para revisar.</p>
 <div class="steps">
 <div class="step"><h3 data-i18n="s1t">A vaga abre</h3><p class="muted" data-i18n="s1d">Formulário de abertura com requisitos e competências. O fluxo normaliza e publica a vaga.</p></div>
 <div class="step"><h3 data-i18n="s2t">A pessoa se candidata</h3><p class="muted" data-i18n="s2d">Currículo, portfólio e disponibilidade em um envio só, pelo site.</p></div>
-<div class="step"><h3 data-i18n="s3t">A IA faz a triagem</h3><p class="muted" data-i18n="s3d">Comparação com a vaga, score de compatibilidade, pontos fortes e lacunas em parecer estruturado.</p></div>
-<div class="step"><h3 data-i18n="s4t">Quem recruta decide</h3><p class="muted" data-i18n="s4d">Ranking, funil e histórico no dashboard. A decisão final continua humana.</p></div>
+<div class="step"><h3 data-i18n="s3t">A IA faz a triagem</h3><p class="muted" data-i18n="s3d">Comparação com a vaga, score de compatibilidade, fit cultural por critério, pontos fortes e lacunas em parecer estruturado.</p></div>
+<div class="step"><h3 data-i18n="s4t">Quem recruta decide</h3><p class="muted" data-i18n="s4d">Ranking, fit cultural, funil e histórico no dashboard. A decisão final continua humana.</p></div>
+<div class="step"><h3 data-i18n="s5t">Quem não entra, fica no banco</h3><p class="muted" data-i18n="s5d">Perfil bom sem vaga vai para o banco de talentos. Na próxima vaga, o fluxo busca, combina e convida a pessoa de volta.</p></div>
 </div>
 </section>
 
 <section>
 <div class="card">
 <h2 data-i18n="newJobTitle">Abrir uma vaga nova</h2>
-<p class="sub" data-i18n="newJobSub">Este é o formulário de abertura de vaga do fluxo. Ao enviar, a vaga entra na lista acima e já aceita candidaturas com triagem.</p>
+<p class="sub" data-i18n="newJobSub">Este é o formulário de abertura de vaga do fluxo. Ao enviar, a vaga entra na lista acima, o fluxo busca candidatos combinando no banco de talentos e a vaga já aceita candidaturas com triagem.</p>
 <form id="jobForm"><div class="row">
 <div class="field"><label for="jTitle" data-i18n="jTitle">Título da vaga</label><input id="jTitle" required placeholder="Ex.: Analista de Automação Júnior"></div>
 <div class="field"><label for="jArea" data-i18n="jArea">Área</label><select id="jArea"><option>Tecnologia</option><option>Design</option><option>Marketing</option><option>Operações</option><option>Dados</option></select></div>
@@ -213,6 +231,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:30px
 
 <script>
 const SKILLS=["JavaScript","TypeScript","React","Node.js","Python","SQL","n8n","Automação","IA e LLMs","API REST","HTML e CSS","Figma","Design de marca","Social media","Copywriting","Excel","Power BI","Atendimento","Gestão de projetos","C# e .NET"];
+const CULTURE=["Colaboração","Autonomia","Aprendizado contínuo","Comunicação clara","Foco em resultado","Adaptabilidade"];
 let jobs=[
 {id:1,title:"Desenvolvedora Fullstack Júnior",area:"Tecnologia",type:"Remoto",skills:["JavaScript","React","Node.js","SQL","API REST"],desc:"Construir telas e APIs de sistemas internos, com mentoria e revisão de código."},
 {id:2,title:"Analista de Automação e IA",area:"Tecnologia",type:"Híbrido, Rio de Janeiro",skills:["n8n","Automação","IA e LLMs","JavaScript","API REST"],desc:"Desenhar fluxos que ligam formulários, banco de dados, e-mail e agentes de IA."},
@@ -220,15 +239,20 @@ let jobs=[
 {id:4,title:"Analista de Dados Júnior",area:"Dados",type:"Remoto",skills:["SQL","Python","Power BI","Excel"],desc:"Dashboards, limpeza de bases e relatórios que a gestão realmente lê."},
 {id:5,title:"Social Media Pleno",area:"Marketing",type:"Híbrido, São Paulo",skills:["Social media","Copywriting","Design de marca"],desc:"Calendário de conteúdo, campanhas e leitura de métricas de redes sociais."}
 ];
+jobs.forEach((j,i)=>{j.culture=[CULTURE[i%6],CULTURE[(i+1)%6],CULTURE[(i+3)%6],CULTURE[(i+4)%6]]});
 let candidates=[
 {name:"Marina Duarte Silva",email:"marina.exemplo@exemplo.com",jobId:2,skills:["n8n","Automação","IA e LLMs","JavaScript","API REST","React"],avail:"Imediata",stage:"Entrevista",history:2},
 {name:"Rafael Costa Almeida",email:"rafael.exemplo@exemplo.com",jobId:1,skills:["JavaScript","React","HTML e CSS","TypeScript"],avail:"Em 15 dias",stage:"Triagem com IA",history:1},
 {name:"Beatriz Lima Rocha",email:"beatriz.exemplo@exemplo.com",jobId:3,skills:["Figma","Design de marca","HTML e CSS"],avail:"Freelancer por projeto",stage:"Parecer pronto",history:3},
 {name:"Thiago Mendes Prado",email:"thiago.exemplo@exemplo.com",jobId:4,skills:["SQL","Excel","Python"],avail:"Em 30 dias",stage:"Triagem com IA",history:1},
 {name:"Camila Ferreira Dias",email:"camila.exemplo@exemplo.com",jobId:5,skills:["Social media","Copywriting"],avail:"Imediata",stage:"Nova candidatura",history:1},
-{name:"Lucas Oliveira Santos",email:"lucas.exemplo@exemplo.com",jobId:1,skills:["JavaScript","Node.js","SQL","API REST","React","TypeScript"],avail:"Imediata",stage:"Parecer pronto",history:2}
+{name:"Lucas Oliveira Santos",email:"lucas.exemplo@exemplo.com",jobId:1,skills:["JavaScript","Node.js","SQL","API REST","React","TypeScript"],avail:"Imediata",stage:"Parecer pronto",history:2},
+{name:"Fernanda Alves Pinto",email:"fernanda.exemplo@exemplo.com",jobId:2,skills:["n8n","Automação","JavaScript","API REST","SQL"],avail:"Em 15 dias",stage:"Banco de talentos",history:2,inBank:true,bankReason:"Perfil forte de automação, vaga da época já tinha sido preenchida.",desired:"Automação e IA"},
+{name:"Gabriel Souza Lima",email:"gabriel.exemplo@exemplo.com",jobId:1,skills:["JavaScript","React","HTML e CSS","SQL"],avail:"Imediata",stage:"Banco de talentos",history:1,inBank:true,bankReason:"Bom perfil front-end aguardando vaga do nível certo.",desired:"Desenvolvimento front-end"},
+{name:"Juliana Prado Reis",email:"juliana.exemplo@exemplo.com",jobId:4,skills:["SQL","Python","Power BI","Excel","Gestão de projetos"],avail:"Em 30 dias",stage:"Banco de talentos",history:3,inBank:true,bankReason:"Dados e operação, guardada para a próxima abertura da área.",desired:"Dados e operação"}
 ];
-const STAGES=["Nova candidatura","Triagem com IA","Parecer pronto","Entrevista"];
+candidates.forEach((c,i)=>{c.culture=c.culture||[CULTURE[i%6],CULTURE[(i+1)%6],CULTURE[(i+2)%6],CULTURE[(i+4)%6]]});
+const STAGES=["Nova candidatura","Triagem com IA","Parecer pronto","Entrevista","Banco de talentos"];
 let auditLog=[];
 const $=s=>document.querySelector(s);
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
@@ -239,17 +263,33 @@ function scoreOf(c,job){
   if(c.avail==="Imediata")score=Math.min(100,score+4);
   return{score,hits,miss};
 }
+function fitOf(c,job){
+  const wanted=job.culture||CULTURE.slice(0,4);
+  const criterios=CULTURE.map(nome=>{
+    const pessoa=(c.culture||[]).includes(nome), time=wanted.includes(nome);
+    const score=pessoa&&time?92:pessoa?78:time?45:65;
+    const leitura=pessoa&&time?"Combina com o jeito do time":pessoa?"Traz esse valor, time pede menos disso":time?"Time pede, pessoa não destacou":"Neutro para esta vaga";
+    return{criterio:nome,score,leitura};
+  });
+  const score=Math.round(criterios.reduce((a,x)=>a+x.score,0)/criterios.length);
+  return{score,criterios,veredito:score>=80?"Fit alto":score>=65?"Fit bom, conversar na entrevista":"Fit a validar com cuidado"};
+}
+function fitHTML(c,job){
+  const f=fitOf(c,job);
+  return "<h3 style='margin:18px 0 6px'>Fit cultural: "+f.score+"% · "+f.veredito+"</h3>"+
+  f.criterios.map(x=>"<div style='margin-bottom:8px'><div class='flex' style='justify-content:space-between;gap:10px'><b>"+x.criterio+"</b><span class='pill "+pill(x.score)+"'>"+x.score+"%</span></div><div class='bar' style='margin:4px 0'><i style='width:"+x.score+"%'></i></div><span class='muted' style='font-size:.85rem'>"+x.leitura+"</span></div>").join("");
+}
 function verdict(score){return score>=80?"Recomendar para entrevista":score>=55?"Revisar com atenção":"Manter no banco de talentos"}
 function pill(score){return score>=80?"ok":score>=55?"mid":"low"}
 function logAudit(msg){auditLog.unshift(new Date().toLocaleTimeString("pt-BR")+" · "+msg);renderAudit()}
 function renderAudit(){$("#audit").innerHTML=auditLog.slice(0,8).map(a=>"<li>"+a+"</li>").join("")||"<li>Nenhuma execução ainda nesta visita.</li>"}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3600)}
 function renderStats(){
-  const evaluated=candidates.length;
+  const evaluated=candidates.filter(c=>c.inBank).length;
   const avg=Math.round(candidates.reduce((a,c)=>a+scoreOf(c,jobs.find(j=>j.id===c.jobId)).score,0)/Math.max(1,evaluated));
   const ready=candidates.filter(c=>scoreOf(c,jobs.find(j=>j.id===c.jobId)).score>=80).length;
   $("#stats").innerHTML=[
-    [jobs.length,"vagas abertas"],[evaluated,"perfis no banco de talentos"],[avg+"%","compatibilidade média"],[ready,"prontos para entrevista"]
+    [jobs.length,"vagas abertas"],[evaluated,"pessoas no banco de talentos"],[avg+"%","compatibilidade média"],[ready,"prontos para entrevista"]
   ].map(x=>'<div class="stat"><b>'+x[0]+'</b><span class="muted">'+x[1]+'</span></div>').join("");
 }
 function renderJobs(){
@@ -258,21 +298,22 @@ function renderJobs(){
 }
 function pickJob(id){$("#fJob").value=id;document.getElementById("candidatura").scrollIntoView({behavior:"smooth"});toast("Vaga selecionada. Agora é só entregar o currículo.")}
 function renderRank(){
-  const rows=candidates.map((c,i)=>({...c,i,job:jobs.find(j=>j.id===c.jobId),r:scoreOf(c,jobs.find(j=>j.id===c.jobId))})).sort((a,b)=>b.r.score-a.r.score);
-  $("#rankBody").innerHTML=rows.map(x=>"<tr><td><b>"+x.name+"</b><br><span class='muted'>"+x.history+" interação(ões) no perfil</span></td><td>"+x.job.title+"</td><td><span class='pill "+pill(x.r.score)+"'>"+x.r.score+"%</span><div class='bar' style='margin-top:6px;min-width:110px'><i style='width:"+x.r.score+"%'></i></div></td><td>"+x.stage+"</td><td><button class='btn btn-ghost' onclick='showDetail("+x.i+")'>Ver parecer</button></td></tr>").join("");
-  $("#kanban").innerHTML=STAGES.map(st=>'<div class="col"><h4>'+st+" ("+candidates.filter(c=>c.stage===st).length+')</h4>'+candidates.map((c,i)=>c.stage===st?'<div class="mini" onclick="showDetail('+i+')"><b>'+c.name+'</b><br><span class="muted">'+jobs.find(j=>j.id===c.jobId).title+" · "+scoreOf(c,jobs.find(j=>j.id===c.jobId)).score+'%</span></div>':"").join("")+"</div>").join("");
+  const rows=candidates.map((c,i)=>({...c,i,job:jobs.find(j=>j.id===c.jobId),r:scoreOf(c,jobs.find(j=>j.id===c.jobId)),f:fitOf(c,jobs.find(j=>j.id===c.jobId))})).filter(x=>!x.inBank).sort((a,b)=>(b.r.score+b.f.score)-(a.r.score+a.f.score));
+  $("#rankBody").innerHTML=rows.map(x=>"<tr><td><b>"+x.name+"</b><br><span class='muted'>"+x.history+" interação(ões) no perfil</span></td><td>"+x.job.title+"</td><td><span class='pill "+pill(x.r.score)+"'>"+x.r.score+"%</span><div class='bar' style='margin-top:6px;min-width:110px'><i style='width:"+x.r.score+"%'></i></div></td><td><span class='pill "+pill(x.f.score)+"'>"+x.f.score+"%</span><br><span class='muted'>"+x.f.veredito+"</span></td><td>"+x.stage+"</td><td><button class='btn btn-ghost' onclick='showDetail("+x.i+")'>Ver parecer</button></td></tr>").join("");
+  $("#kanban").innerHTML=STAGES.map(st=>'<div class="col"><h4>'+st+" ("+candidates.filter(c=>c.stage===st).length+')</h4>'+candidates.map((c,i)=>c.stage===st?'<div class="mini" onclick="showDetail('+i+')"><b>'+c.name+'</b><br><span class="muted">'+jobs.find(j=>j.id===c.jobId).title+" · técnica "+scoreOf(c,jobs.find(j=>j.id===c.jobId)).score+"% · fit "+fitOf(c,jobs.find(j=>j.id===c.jobId)).score+'%</span></div>':"").join("")+"</div>").join("");
 }
 function parecerJSON(c){
   const job=jobs.find(j=>j.id===c.jobId),r=scoreOf(c,job);
-  return{candidato:c.name,vaga:job.title,score_compatibilidade:r.score,veredito:verdict(r.score),pontos_fortes:r.hits,lacunas:r.miss,disponibilidade:c.avail,interacoes_no_perfil:c.history,proxima_acao:r.score>=80?"Agendar entrevista":r.score>=55?"Revisão humana do portfólio":"Guardar no banco e avisar em vaga futura"};
+  const f=fitOf(c,job);
+  return{candidato:c.name,vaga:job.title,score_compatibilidade:r.score,veredito:verdict(r.score),pontos_fortes:r.hits,lacunas:r.miss,fit_cultural:{score:f.score,veredito:f.veredito,criterios:f.criterios},banco_de_talentos:{no_banco:!!c.inBank,motivo:c.bankReason||null,area_desejada:c.desired||null},disponibilidade:c.avail,interacoes_no_perfil:c.history,proxima_acao:c.inBank?"Buscar e convidar quando abrir vaga combinando":r.score>=80?"Agendar entrevista":r.score>=55?"Revisão humana do portfólio":"Guardar no banco e avisar em vaga futura"};
 }
 function showDetail(i){
   const c=candidates[i],job=jobs.find(j=>j.id===c.jobId),r=scoreOf(c,job);
   $("#detailBody").innerHTML="<div class='flex'><div class='score' style='background:conic-gradient(var(--purple) "+r.score+"%, var(--surface2) 0)'>"+r.score+"%</div><div><h2>"+c.name+"</h2><p class='muted'>"+job.title+" · "+c.avail+" · etapa: "+c.stage+"</p></div></div>"+
   "<h3 style='margin:18px 0 6px'>Pontos fortes</h3><div class='tags'>"+(r.hits.map(s=>"<span class='tag hit'>"+s+"</span>").join("")||"<span class='muted'>Nenhum requisito atendido ainda.</span>")+"</div>"+
   "<h3 style='margin:14px 0 6px'>Lacunas</h3><div class='tags'>"+(r.miss.map(s=>"<span class='tag miss'>"+s+"</span>").join("")||"<span class='muted'>Nenhuma lacuna nos requisitos.</span>")+"</div>"+
-  "<h3 style='margin:14px 0 6px'>Parecer estruturado que o fluxo grava</h3><pre>"+JSON.stringify(parecerJSON(c),null,2)+"</pre>"+
-  "<div class='flex' style='margin-top:16px'><button class='btn btn-primary' onclick='advance("+i+")'>Avançar etapa</button><button class='btn btn-ghost' onclick='document.getElementById(\"detail\").close()'>Fechar</button></div>";
+  fitHTML(c,job)+(c.inBank?"<p class='muted' style='margin-top:10px'><b>No banco de talentos:</b> "+(c.bankReason||"")+" Área desejada: "+(c.desired||"")+".</p>":"")+"<h3 style='margin:14px 0 6px'>Parecer estruturado que o fluxo grava</h3><pre>"+JSON.stringify(parecerJSON(c),null,2)+"</pre>"+
+  "<div class='flex' style='margin-top:16px'><button class='btn btn-primary' onclick='advance("+i+")'>Avançar etapa</button>"+(c.inBank?"<button class='btn btn-ghost' onclick='inviteFromBank("+i+")'>Convidar para a vaga combinando</button>":"<button class='btn btn-ghost' onclick='sendToBank("+i+")'>Guardar no banco de talentos</button>")+"<button class='btn btn-ghost' onclick='document.getElementById(\"detail\").close()'>Fechar</button></div>";
   $("#detail").showModal();
 }
 function advance(i){
@@ -281,24 +322,54 @@ function advance(i){
   else toast("Esta pessoa já está na última etapa do funil.");
   renderRank();renderStats();showDetail(i);
 }
+function sendToBank(i){
+  const c=candidates[i];c.inBank=true;c.stage="Banco de talentos";c.desired=c.desired||jobs.find(j=>j.id===c.jobId).area;c.bankReason=c.bankReason||"Guardada pelo RH para reaproveitar em vaga futura, sem novo cadastro.";
+  logAudit(c.name+" entrou no banco de talentos com perfil, fit cultural e histórico guardados.");
+  toast(c.name+" guardada no banco de talentos.");renderAll();showDetail(i);
+}
+function inviteFromBank(i,jobId){
+  const c=candidates[i];const job=jobId?jobs.find(j=>j.id===jobId):bestJobFor(c);
+  c.jobId=job.id;c.inBank=false;c.stage="Parecer pronto";c.history++;
+  logAudit("Banco de talentos: "+c.name+" foi reaproveitada para "+job.title+" sem novo cadastro. Fit cultural "+fitOf(c,job).score+"%.");
+  toast(c.name+" convidada de volta para: "+job.title);renderAll();showDetail(i);
+}
+function bestJobFor(c){return jobs.map(j=>({j,total:scoreOf(c,j).score+fitOf(c,j).score})).sort((a,b)=>b.total-a.total)[0].j}
+function renderBank(){
+  const sel=$("#bankJob");const current=sel.value;
+  sel.innerHTML=jobs.map(j=>'<option value="'+j.id+'">'+j.title+"</option>").join("");
+  if(current&&jobs.some(j=>j.id==current))sel.value=current;
+  const job=jobs.find(j=>j.id==sel.value)||jobs[0];
+  const q=norm($("#bankSearch").value||"");
+  const list=candidates.map((c,i)=>({c,i,r:scoreOf(c,job),f:fitOf(c,job)})).filter(x=>x.c.inBank)
+    .filter(x=>!q||norm(x.c.name+" "+x.c.skills.join(" ")+" "+(x.c.desired||"")).includes(q))
+    .sort((a,b)=>(b.r.score+b.f.score)-(a.r.score+a.f.score));
+  $("#bankGrid").innerHTML=list.length?list.map(x=>'<article class="card"><span class="badge">🌱 No banco · quer '+(x.c.desired||"nova oportunidade")+'</span><h3 style="margin-top:10px">'+x.c.name+'</h3><p class="muted">'+(x.c.bankReason||"")+'</p><div class="tags">'+x.c.skills.map(s=>'<span class="tag">'+s+"</span>").join("")+'</div><p><b>Para '+job.title+':</b> técnica <span class="pill '+pill(x.r.score)+'">'+x.r.score+'%</span> fit cultural <span class="pill '+pill(x.f.score)+'">'+x.f.score+'%</span></p><p class="muted" style="font-size:.88rem;margin:8px 0">'+x.c.history+' interação(ões) no perfil · disponibilidade: '+x.c.avail+'</p><div class="flex"><button class="btn btn-primary" onclick="inviteFromBank('+x.i+','+job.id+')">Convidar para esta vaga</button><button class="btn btn-ghost" onclick="showDetail('+x.i+')">Ver parecer e fit</button></div></article>').join("")
+    :'<div class="card"><h3>Ninguém encontrado no banco</h3><p class="muted">Tente outra busca. Quando uma pessoa boa ficar sem vaga, ela aparece aqui automaticamente.</p></div>';
+}
+function renderAll(){renderJobs();renderRank();renderStats();renderBank()}
 const FLOW=[
 ["📝","Formulário do site","Vaga ou candidatura entra pela página"],
 ["🔗","Webhook n8n","Recebe o envio e confirma o recebimento"],
 ["🧹","Normalização em JavaScript","Limpa campos, padroniza competências e valida obrigatórios"],
 ["🛡️","Deduplicação","E-mail, telefone e similaridade de nome no perfil único"],
 ["🧠","Agente de IA","Compara currículo e vaga com prompt de avaliação"],
+["🤝","Fit cultural","Score por critério de cultura para o RH"],
 ["✅","Validação do JSON","Confere o parecer estruturado e tenta de novo se quebrar"],
 ["🗄️","Banco de dados","Grava perfil, candidatura, score e histórico"],
 ["📬","E-mail do parecer","Relatório legível para quem recruta"],
-["📊","Dashboard","Ranking, funil e detalhe atualizados na hora"]
+["📊","Dashboard","Ranking, fit, funil e detalhe atualizados na hora"],
+["🌱","Banco de talentos","Pessoa boa sem vaga fica guardada com histórico"],
+["🔎","Busca e reaproveitamento","Vaga nova busca no banco e convida quem combina"]
 ];
 function renderFlow(){
   $("#flowNodes").innerHTML=FLOW.map((n,i)=>(i?'<div class="arrow">→</div>':"")+'<div class="node"><div class="ico">'+n[0]+"</div><b>"+n[1]+"</b><span>"+n[2]+"</span></div>").join("");
 }
+$("#cultureChecks").innerHTML=CULTURE.map(s=>'<label><input type="checkbox" value="'+s+'">'+s+"</label>").join("");
 $("#skillChecks").innerHTML=SKILLS.map(s=>'<label><input type="checkbox" value="'+s+'">'+s+"</label>").join("");
 $("#fillDemo").onclick=()=>{
   $("#fName").value="Marina Duarte Silva";$("#fEmail").value="marina.exemplo@exemplo.com";$("#fJob").value=2;$("#fAvail").value="Imediata";
   document.querySelectorAll("#skillChecks input").forEach(i=>i.checked=["n8n","Automação","IA e LLMs","JavaScript","API REST"].includes(i.value));
+  document.querySelectorAll("#cultureChecks input").forEach(i=>i.checked=["Colaboração","Autonomia","Aprendizado contínuo","Comunicação clara"].includes(i.value));
   $("#fResume").value="Trabalho com automação e IA há 2 anos. Criei fluxos em n8n ligando formulários, banco de dados e e-mail, com agente de IA gerando parecer estruturado em JSON. Também faço telas em React e integrações com API REST.";
   toast("Exemplo preenchido. Repare: o e-mail já existe no banco, então o perfil será reaproveitado, sem duplicar.");
 };
@@ -307,45 +378,51 @@ $("#applyForm").onsubmit=e=>{
   const name=$("#fName").value.trim(),email=$("#fEmail").value.trim().toLowerCase(),jobId=+$("#fJob").value;
   const skills=[...document.querySelectorAll("#skillChecks input:checked")].map(i=>i.value);
   const resume=$("#fResume").value;
+  const culture=[...document.querySelectorAll("#cultureChecks input:checked")].map(i=>i.value);
   SKILLS.forEach(s=>{if(norm(resume).includes(norm(s).split(" ")[0])&&!skills.includes(s)&&s.length>3)skills.push(s)});
   let c=candidates.find(x=>x.email===email);
   let dedupMsg;
-  if(c){c.history++;c.jobId=jobId;c.skills=[...new Set([...c.skills,...skills])];c.avail=$("#fAvail").value;c.stage="Parecer pronto";dedupMsg="Perfil já existia. A candidatura entrou no mesmo cadastro, agora com "+c.history+" interações no histórico. Nada foi duplicado.";}
-  else{c={name,email,jobId,skills,avail:$("#fAvail").value,stage:"Parecer pronto",history:1};candidates.push(c);dedupMsg="Perfil novo criado no banco de talentos, pronto para futuras vagas sem novo cadastro.";}
-  const job=jobs.find(j=>j.id===jobId),r=scoreOf(c,job);
+  if(c){c.history++;c.jobId=jobId;c.skills=[...new Set([...c.skills,...skills])];if(culture.length)c.culture=culture;c.avail=$("#fAvail").value;c.inBank=false;c.stage="Parecer pronto";dedupMsg="Perfil já existia. A candidatura entrou no mesmo cadastro, agora com "+c.history+" interações no histórico. Nada foi duplicado.";}
+  else{c={name,email,jobId,skills,culture:culture.length?culture:CULTURE.slice(0,3),avail:$("#fAvail").value,stage:"Parecer pronto",history:1};candidates.push(c);dedupMsg="Perfil novo criado e guardado, pronto para futuras vagas sem novo cadastro.";}
+  const job=jobs.find(j=>j.id===jobId),r=scoreOf(c,job),f=fitOf(c,job);
+  if(r.score<55&&f.score>=65){c.inBank=true;c.stage="Banco de talentos";c.desired=job.area;c.bankReason="Fit cultural bom, mas a vaga atual não era a combinação certa. Guardada para a próxima abertura.";dedupMsg+=" A vaga atual não combinou nas competências, mas o fit cultural foi bom, então o perfil entrou no banco de talentos para ser reaproveitado.";}
   logAudit("Webhook recebeu candidatura de "+name+" para "+job.title+".");
-  logAudit("Deduplicação: "+(c.history>1?"perfil reaproveitado":"perfil novo")+". Agente de IA gerou parecer com score "+r.score+"%.");
+  logAudit("Deduplicação: "+(c.history>1?"perfil reaproveitado":"perfil novo")+". Agente de IA gerou parecer com técnica "+r.score+"% e fit cultural "+f.score+"%."+(c.inBank?" Perfil guardado no banco de talentos.":""));
   logAudit("Parecer gravado no banco e e-mail de relatório enfileirado para quem recruta.");
-  $("#result").innerHTML="<div class='card'><div class='flex'><div class='score' style='background:conic-gradient(var(--purple) "+r.score+"%, var(--surface2) 0)'>"+r.score+"%</div><div><h3>Parecer da triagem pronto</h3><p class='muted'>"+dedupMsg+"</p><p><b>Veredito:</b> "+verdict(r.score)+"</p></div></div>"+
+  $("#result").innerHTML="<div class='card'><div class='flex'><div class='score' style='background:conic-gradient(var(--purple) "+r.score+"%, var(--surface2) 0)'>"+r.score+"%</div><div><h3>Parecer da triagem pronto</h3><p class='muted'>"+dedupMsg+"</p><p><b>Veredito:</b> "+verdict(r.score)+"</p><p><b>Fit cultural:</b> "+f.score+"% · "+f.veredito+"</p></div></div>"+fitHTML(c,job)+
   "<h4 style='margin:16px 0 6px'>Pontos fortes</h4><div class='tags'>"+(r.hits.map(s=>"<span class='tag hit'>"+s+"</span>").join("")||"<span class='muted'>Nenhum requisito atendido ainda.</span>")+"</div>"+
   "<h4 style='margin:10px 0 6px'>Lacunas</h4><div class='tags'>"+(r.miss.map(s=>"<span class='tag miss'>"+s+"</span>").join("")||"<span class='muted'>Nenhuma lacuna nos requisitos.</span>")+"</div>"+
   "<h4 style='margin:14px 0 6px'>Parecer estruturado gravado pelo fluxo</h4><pre>"+JSON.stringify(parecerJSON(c),null,2)+"</pre>"+
   "<p class='muted' style='margin-top:12px'>Na versão em produção, este mesmo parecer chega por e-mail para quem recruta e o dashboard abaixo já mostra a pessoa no ranking.</p></div>";
-  renderRank();renderStats();
+  renderAll();
   document.getElementById("result").scrollIntoView({behavior:"smooth"});
-  toast("Triagem concluída. Score de compatibilidade: "+r.score+"%");
+  toast("Triagem concluída. Técnica: "+r.score+"% · Fit cultural: "+f.score+"%");
 };
 $("#jobForm").onsubmit=e=>{
   e.preventDefault();
   const skills=$("#jSkills").value.split(",").map(s=>s.trim()).filter(Boolean);
-  jobs.unshift({id:Date.now(),title:$("#jTitle").value.trim(),area:$("#jArea").value,type:"Remoto",skills,desc:"Vaga publicada pelo formulário de abertura, normalizada pelo fluxo e pronta para triagem automática."});
-  logAudit("Nova vaga publicada pelo formulário de abertura: "+$("#jTitle").value.trim()+".");
-  renderJobs();renderStats();e.target.reset();
+  const newJob={id:Date.now(),title:$("#jTitle").value.trim(),area:$("#jArea").value,type:"Remoto",skills,culture:CULTURE.slice(0,4),desc:"Vaga publicada pelo formulário de abertura, normalizada pelo fluxo e pronta para triagem automática."};
+  jobs.unshift(newJob);
+  const matches=candidates.filter(c=>c.inBank).map(c=>({c,total:scoreOf(c,newJob).score+fitOf(c,newJob).score})).filter(x=>x.total>=110).sort((a,b)=>b.total-a.total);
+  logAudit("Nova vaga publicada: "+newJob.title+". Fluxo buscou no banco de talentos e encontrou "+matches.length+" pessoa(s) combinando"+(matches.length?": "+matches.map(x=>x.c.name).join(", "):"")+".");
+  renderAll();$("#bankJob").value=newJob.id;renderBank();e.target.reset();
   document.getElementById("vagas").scrollIntoView({behavior:"smooth"});
-  toast("Vaga publicada e pronta para receber candidaturas.");
+  toast("Vaga publicada. Veja no banco de talentos quem o fluxo já encontrou para ela.");
 };
 $("#themeBtn").onclick=()=>{
   const h=document.documentElement,dark=h.dataset.theme!=="dark";
   h.dataset.theme=dark?"dark":"light";$("#themeBtn").textContent=dark?"🌙":"💡";
 };
-const EN={navJobs:"Jobs",navApply:"Send résumé",navDash:"Dashboard",navFlow:"Automation flow",navHow:"How it works",heroBadge:"Recruiting with automation and AI, end to end",heroCta1:"Test the résumé submission",heroCta2:"See the flow step by step",jobsTitle:"Open positions",applyTitle:"Send your résumé",dashTitle:"Recruiter dashboard",flowTitle:"The automation flow, step by step",howTitle:"How it works, in four steps"};
+const EN={navJobs:"Jobs",navApply:"Send résumé",navDash:"Dashboard",navBank:"Talent pool",bankTitle:"Talent pool",navFlow:"Automation flow",navHow:"How it works",heroBadge:"Recruiting with automation and AI, end to end",heroCta1:"Test the résumé submission",heroCta2:"See the flow step by step",jobsTitle:"Open positions",applyTitle:"Send your résumé",dashTitle:"Recruiter dashboard",flowTitle:"The automation flow, step by step",howTitle:"How it works, in four steps"};
 let lang="pt";
 $("#langBtn").onclick=()=>{
   lang=lang==="pt"?"en":"pt";$("#langBtn").textContent=lang==="pt"?"EN":"PT";
   document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(lang==="en"&&EN[k]){el.dataset.pt=el.innerHTML;el.innerHTML=EN[k]}else if(el.dataset.pt)el.innerHTML=el.dataset.pt});
   toast(lang==="en"?"Main headings switched to English. Full demo data stays in Portuguese.":"Voltou para português.");
 };
-renderJobs();renderRank();renderStats();renderFlow();renderAudit();
+$("#bankSearch").addEventListener("input",renderBank);
+$("#bankJob").addEventListener("change",renderBank);
+renderAll();renderFlow();renderAudit();
 logAudit("Demonstração iniciada com dados fictícios. Nenhum dado real é usado nesta página.");
 </script>
 </body>
