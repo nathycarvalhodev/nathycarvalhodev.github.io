@@ -1,0 +1,1 @@
+(async()=>{const parts=['app-part-0.txt', 'app-part-1.txt', 'app-part-2.txt', 'app-part-3.txt', 'app-part-4.txt'];let code="";for(const p of parts){code+=await (await fetch("/"+ "pontohub" +"/assets/"+p)).text();}const s=document.createElement("script");s.type="module";s.textContent=code;document.body.appendChild(s);})();
