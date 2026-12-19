@@ -128,6 +128,14 @@ a:not(.btn):hover,a:not(.btn):active{background-size:100% 2px;color:var(--pink)}
 .old-list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;transition:transform .2s ease,border-color .2s ease}
 .old-list li:hover{transform:translateX(5px);border-color:var(--pink)}
 @media(max-width:720px){.old-wrap{grid-template-columns:1fr}}
+
+.other-banner{height:120px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:linear-gradient(135deg,#0284c7,#9333ea,#db2777);border-bottom:1px solid var(--line)}
+.other-banner.alt{background:linear-gradient(135deg,#0f766e,#0284c7,#7c3aed)}
+.other-banner.alt2{background:linear-gradient(135deg,#db2777,#9333ea,#1d4ed8)}
+.psr{margin-top:12px}
+.psr b{color:var(--text)}
+.project:hover .other-banner{filter:brightness(1.08)}
+
 </style>
 </head>
 <body>
@@ -287,6 +295,70 @@ a:not(.btn):hover,a:not(.btn):active{background-size:100% 2px;color:var(--pink)}
 </div>
 </section>
 
+
+<section class="reveal">
+<h2 data-i18n="other_h">Outros projetos que participei e liderei</h2>
+<p class="sub" data-i18n="other_sub">Além dos projetos principais, participei e liderei a equipe em outros sistemas completos. Aqui conto o problema, a solução e o resultado de cada um, sem expor cliente nenhum.</p>
+<div class="grid">
+
+<article class="card project">
+<div class="other-banner" aria-hidden="true">🌱</div>
+<div class="body">
+<span class="tag" data-i18n="other_ava_tag">Educação e agricultura sustentável</span>
+<h3 data-i18n="other_ava_h">AVA MT, Filhos Deste Solo</h3>
+<p class="psr"><b data-i18n="prob_label">O problema:</b> <span data-i18n="other_ava_prob">Quem trabalha com o solo precisava aprender agricultura sustentável e análise de solo a distância, com acompanhamento de verdade e não só vídeo solto.</span></p>
+<p class="psr"><b data-i18n="sol_label">A solução:</b> <span data-i18n="other_ava_sol">Plataforma de ensino completa: cursos e aulas em vídeo com progresso, aulas ao vivo, certificados, comunidade, pesquisas, envio de trabalhos com revisão e suporte com chamados e chat. A IA ajuda na triagem dos chamados.</span></p>
+<p class="psr"><b data-i18n="res_label">O resultado:</b> <span data-i18n="other_ava_res">A plataforma está em produção com endereço público próprio, reunindo aluno, conteúdo, suporte e gestão no mesmo lugar e dando visão clara do aprendizado para quem ensina.</span></p>
+<div class="actions"><a class="btn ghost" href="https://ava.filhosdestesolo.com.br" target="_blank" rel="noopener" data-i18n="other_visit">Conhecer a plataforma</a></div>
+</div>
+</article>
+
+<article class="card project">
+<div class="other-banner alt" aria-hidden="true">🎨</div>
+<div class="body">
+<span class="tag" data-i18n="other_marque_tag">IA aplicada a marcas</span>
+<h3 data-i18n="other_marque_h">MARQUE JOLIE</h3>
+<p class="psr"><b data-i18n="prob_label">O problema:</b> <span data-i18n="other_marque_prob">Montar uma página de marca profissional a partir de um logo costuma exigir designer, tempo e várias idas e vindas para fechar cores, fontes e aplicações.</span></p>
+<p class="psr"><b data-i18n="sol_label">A solução:</b> <span data-i18n="other_marque_sol">Gerador de páginas de marca com análise de imagem e IA: a pessoa envia o logo e os arquivos da marca e recebe página pronta com paleta de cores, tipografia sugerida, variações, simulações de uso e exportação em PDF e HTML. Aceita envio único ou em lote, com editor e histórico.</span></p>
+<p class="psr"><b data-i18n="res_label">O resultado:</b> <span data-i18n="other_marque_res">O trabalho manual de montar a apresentação da marca vira um fluxo guiado e rápido, com resultado consistente para apresentar a identidade visual a clientes e parceiros.</span></p>
+</div>
+</article>
+
+<article class="card project">
+<div class="other-banner alt2" aria-hidden="true">🐾</div>
+<div class="body">
+<span class="tag" data-i18n="other_vet_tag">Serviço público digital</span>
+<h3 data-i18n="other_vet_h">Plataforma municipal de proteção animal</h3>
+<p class="psr"><b data-i18n="prob_label">O problema:</b> <span data-i18n="other_vet_prob">Serviços de proteção animal de um município ficavam espalhados: cadastro do animal, castração, adoção, denúncias e o atendimento no hospital veterinário não conversavam entre si.</span></p>
+<p class="psr"><b data-i18n="sol_label">A solução:</b> <span data-i18n="other_vet_sol">Plataforma única com site público, portal de quem cuida do animal, registro geral do animal com carteirinha e QR Code, castração gratuita, adoção responsável, denúncias, prontuário, esteira de atendimento, farmácia, laboratório, clínicas credenciadas e relatórios. A IA resume o histórico do atendimento para a equipe.</span></p>
+<p class="psr"><b data-i18n="res_label">O resultado:</b> <span data-i18n="other_vet_res">Cidadão e equipe passam a usar o mesmo sistema, com o histórico do animal registrado do cadastro ao atendimento e gestão acompanhando tudo por indicadores.</span></p>
+</div>
+</article>
+
+<article class="card project">
+<div class="other-banner" aria-hidden="true">💆</div>
+<div class="body">
+<span class="tag" data-i18n="other_spa_tag">Gestão de franquias</span>
+<h3 data-i18n="other_spa_h">Plataforma para franquias de estética</h3>
+<p class="psr"><b data-i18n="prob_label">O problema:</b> <span data-i18n="other_spa_prob">Uma rede de franquias de estética e bem-estar precisava padronizar a operação das unidades sem perder o cuidado com cada cliente, da agenda ao financeiro.</span></p>
+<p class="psr"><b data-i18n="sol_label">A solução:</b> <span data-i18n="other_spa_sol">Sistema de gestão da rede com portal do cliente para agendamento, vouchers, indicações e pesquisa de satisfação, e painel administrativo com agenda, clientes, equipe e comissões, estoque, financeiro com demonstrativo de resultado, campanhas, mensagens, unidades e relatórios. Pagamentos por Pix, boleto e cartão.</span></p>
+<p class="psr"><b data-i18n="res_label">O resultado:</b> <span data-i18n="other_spa_res">Cada unidade trabalha do mesmo jeito e a rede enxerga agenda, vendas e satisfação juntas, o que facilita decidir onde melhorar e como crescer com padrão.</span></p>
+</div>
+</article>
+
+<article class="card project">
+<div class="other-banner alt" aria-hidden="true">⚽</div>
+<div class="body">
+<span class="tag" data-i18n="other_quadras_tag">Gestão esportiva</span>
+<h3 data-i18n="other_quadras_h">Gestão de quadras esportivas</h3>
+<p class="psr"><b data-i18n="prob_label">O problema:</b> <span data-i18n="other_quadras_prob">Quadras esportivas perdiam reserva e dinheiro com agenda no papel ou no grupo de mensagens, mensalista sem controle e bar sem estoque organizado.</span></p>
+<p class="psr"><b data-i18n="sol_label">A solução:</b> <span data-i18n="other_quadras_sol">Plataforma para vários estabelecimentos com reserva por link público, agenda visual, clientes e relacionamento, mensalistas, financeiro com demonstrativo de resultado, bar e ponto de venda com estoque e mesas, relatórios, IA, mensagens e Pix.</span></p>
+<p class="psr"><b data-i18n="res_label">O resultado:</b> <span data-i18n="other_quadras_res">Reserva, mensalidade e bar passam a ficar registrados no mesmo sistema, com menos horário vazio, menos cobrança esquecida e visão clara do resultado de cada quadra.</span></p>
+</div>
+</article>
+</div>
+</section>
+
 <section class="reveal">
 <h2 data-i18n="diff_h">Bióloga + Desenvolvedora Fullstack</h2>
 <div class="card">
@@ -425,6 +497,37 @@ besouro_li1:"Cursos, turmas e matrículas", besouro_li2:"Gestão de pessoas e da
 gestor_tag:"Plataforma EAD",
 gestor_p:"Plataforma de ensino a distância para gestores públicos. A pessoa estuda online, acompanha seu progresso e recebe certificado que pode ser verificado, o que dá confiança para quem conclui e para quem contrata.",
 gestor_li1:"Cursos online para gestores públicos", gestor_li2:"Acompanhamento de progresso", gestor_li3:"Certificados verificáveis", talentoflow_tag:"RH automatizado com IA e n8n", talentoflow_p:"Fluxo completo de RH que eu criei: a vaga abre, a pessoa entrega o currículo pelo site, a IA tria e pontua cada perfil, avalia o fit cultural e entrega um parecer estruturado para quem recruta. Quem não entra na vaga fica organizado no banco de talentos para oportunidades futuras.", talentoflow_li1:"Triagem de currículos com IA e parecer estruturado", talentoflow_li2:"Fit cultural para apoiar a decisão do RH", talentoflow_li3:"Banco de talentos com ranking de candidatos", test_btn5:"Acessar e testar a solução", showcase_btn:"Ver vitrine no GitHub",
+other_h:"Outros projetos que participei e liderei",
+other_sub:"Além dos projetos principais, participei e liderei a equipe em outros sistemas completos. Aqui conto o problema, a solução e o resultado de cada um, sem expor cliente nenhum.",
+prob_label:"O problema:",
+sol_label:"A solução:",
+res_label:"O resultado:",
+other_visit:"Conhecer a plataforma",
+other_ava_tag:"Educação e agricultura sustentável",
+other_ava_h:"AVA MT, Filhos Deste Solo",
+other_ava_prob:"Quem trabalha com o solo precisava aprender agricultura sustentável e análise de solo a distância, com acompanhamento de verdade e não só vídeo solto.",
+other_ava_sol:"Plataforma de ensino completa: cursos e aulas em vídeo com progresso, aulas ao vivo, certificados, comunidade, pesquisas, envio de trabalhos com revisão e suporte com chamados e chat. A IA ajuda na triagem dos chamados.",
+other_ava_res:"A plataforma está em produção com endereço público próprio, reunindo aluno, conteúdo, suporte e gestão no mesmo lugar e dando visão clara do aprendizado para quem ensina.",
+other_marque_tag:"IA aplicada a marcas",
+other_marque_h:"MARQUE JOLIE",
+other_marque_prob:"Montar uma página de marca profissional a partir de um logo costuma exigir designer, tempo e várias idas e vindas para fechar cores, fontes e aplicações.",
+other_marque_sol:"Gerador de páginas de marca com análise de imagem e IA: a pessoa envia o logo e os arquivos da marca e recebe página pronta com paleta de cores, tipografia sugerida, variações, simulações de uso e exportação em PDF e HTML. Aceita envio único ou em lote, com editor e histórico.",
+other_marque_res:"O trabalho manual de montar a apresentação da marca vira um fluxo guiado e rápido, com resultado consistente para apresentar a identidade visual a clientes e parceiros.",
+other_vet_tag:"Serviço público digital",
+other_vet_h:"Plataforma municipal de proteção animal",
+other_vet_prob:"Serviços de proteção animal de um município ficavam espalhados: cadastro do animal, castração, adoção, denúncias e o atendimento no hospital veterinário não conversavam entre si.",
+other_vet_sol:"Plataforma única com site público, portal de quem cuida do animal, registro geral do animal com carteirinha e QR Code, castração gratuita, adoção responsável, denúncias, prontuário, esteira de atendimento, farmácia, laboratório, clínicas credenciadas e relatórios. A IA resume o histórico do atendimento para a equipe.",
+other_vet_res:"Cidadão e equipe passam a usar o mesmo sistema, com o histórico do animal registrado do cadastro ao atendimento e gestão acompanhando tudo por indicadores.",
+other_spa_tag:"Gestão de franquias",
+other_spa_h:"Plataforma para franquias de estética",
+other_spa_prob:"Uma rede de franquias de estética e bem-estar precisava padronizar a operação das unidades sem perder o cuidado com cada cliente, da agenda ao financeiro.",
+other_spa_sol:"Sistema de gestão da rede com portal do cliente para agendamento, vouchers, indicações e pesquisa de satisfação, e painel administrativo com agenda, clientes, equipe e comissões, estoque, financeiro com demonstrativo de resultado, campanhas, mensagens, unidades e relatórios. Pagamentos por Pix, boleto e cartão.",
+other_spa_res:"Cada unidade trabalha do mesmo jeito e a rede enxerga agenda, vendas e satisfação juntas, o que facilita decidir onde melhorar e como crescer com padrão.",
+other_quadras_tag:"Gestão esportiva",
+other_quadras_h:"Gestão de quadras esportivas",
+other_quadras_prob:"Quadras esportivas perdiam reserva e dinheiro com agenda no papel ou no grupo de mensagens, mensalista sem controle e bar sem estoque organizado.",
+other_quadras_sol:"Plataforma para vários estabelecimentos com reserva por link público, agenda visual, clientes e relacionamento, mensalistas, financeiro com demonstrativo de resultado, bar e ponto de venda com estoque e mesas, relatórios, IA, mensagens e Pix.",
+other_quadras_res:"Reserva, mensalidade e bar passam a ficar registrados no mesmo sistema, com menos horário vazio, menos cobrança esquecida e visão clara do resultado de cada quadra.",
 old_h:"Meu portfólio anterior", old_p:"Esse foi o meu portfólio anterior. Comecei a fazer ele em 2024, no início da minha carreira, à mão, enquanto estudava e praticava. Deixei ele no ar porque mostra de onde eu comecei. Meus projetos principais acima são outro nível: produtos completos, feitos para uso real.", old_list_h:"Study projects I built back then:", old_li1:"Fullstack Pokédex, with search and data from a public API", old_li2:"First portfolio, with a hand made typing animation", old_li3:"Fullstack task list, with login and tests", old_li4:"Global digital clock, with time zones from around the world", old_li5:"Bleach website, with characters and background music", old_li6:"Virtual drum kit in JavaScript", old_li7:"Payslip app in C#, with tax calculation", old_li8:"Star Wars website, using the SWAPI API", old_li9:"O Boticário website, with carousel and products", old_li10:"Second portfolio, to practice HTML and CSS", old_btn:"Ver portfólio anterior",
 diff_h:"Bióloga + Desenvolvedora Fullstack",
 diff1:"Meu foco é desenvolvimento. A Biologia entra só como diferencial em duas áreas: tecnologia educacional e bioinformática.",
@@ -479,6 +582,37 @@ besouro_li1:"Courses, classes and enrollments", besouro_li2:"People and operatio
 gestor_tag:"Online learning platform",
 gestor_p:"Distance learning platform for public managers. People study online, track their progress and receive a certificate that can be verified, which builds trust for learners and for the organizations behind the courses.",
 gestor_li1:"Online courses for public managers", gestor_li2:"Progress tracking", gestor_li3:"Verifiable certificates", talentoflow_tag:"Automated HR with AI and n8n", talentoflow_p:"A complete HR flow I built: a role opens, candidates submit their resume on the site, AI screens and scores each profile, checks cultural fit and delivers a structured report for recruiters. People who do not get the role stay organized in the talent pool for future opportunities.", talentoflow_li1:"AI resume screening with a structured report", talentoflow_li2:"Cultural fit to support HR decisions", talentoflow_li3:"Talent pool with candidate ranking", test_btn5:"Open and test the solution", showcase_btn:"See GitHub showcase",
+other_h:"Other projects I took part in and led",
+other_sub:"Beyond my main projects, I took part in and led the team on other complete systems. Here is the problem, the solution and the result of each one, without exposing any client.",
+prob_label:"The problem:",
+sol_label:"The solution:",
+res_label:"The result:",
+other_visit:"Visit the platform",
+other_ava_tag:"Education and sustainable agriculture",
+other_ava_h:"AVA MT, Filhos Deste Solo",
+other_ava_prob:"People who work with soil needed to learn sustainable agriculture and soil analysis from a distance, with real follow up and not just loose videos.",
+other_ava_sol:"A complete learning platform: courses and video lessons with progress tracking, live classes, certificates, community, surveys, assignment uploads with review and support with tickets and chat. AI helps triage support tickets.",
+other_ava_res:"The platform is in production at its own public address, bringing students, content, support and management together in one place and giving teachers a clear view of learning.",
+other_marque_tag:"AI applied to branding",
+other_marque_h:"MARQUE JOLIE",
+other_marque_prob:"Building a professional brand page from a logo usually takes a designer, time and many rounds to settle colors, fonts and applications.",
+other_marque_sol:"A brand page generator with image analysis and AI: you upload the logo and brand files and get a ready page with color palette, suggested typography, variations, usage mockups and export to PDF and HTML. It supports single or batch uploads, with an editor and history.",
+other_marque_res:"The manual work of assembling a brand presentation becomes a guided, fast flow, with a consistent result to present the visual identity to clients and partners.",
+other_vet_tag:"Digital public service",
+other_vet_h:"Municipal animal protection platform",
+other_vet_prob:"A municipality's animal protection services were scattered: animal registration, neutering, adoption, reports and care at the veterinary hospital did not talk to each other.",
+other_vet_sol:"One single platform with a public website, a portal for pet guardians, a general animal registry with ID card and QR Code, free neutering, responsible adoption, reports, medical records, care workflow, pharmacy, laboratory, accredited clinics and reports. AI summarizes the care history for the team.",
+other_vet_res:"Citizens and staff now use the same system, with each animal's history recorded from registration to care and management following everything through indicators.",
+other_spa_tag:"Franchise management",
+other_spa_h:"Platform for beauty and wellness franchises",
+other_spa_prob:"A beauty and wellness franchise network needed to standardize how its locations operate without losing care for each client, from scheduling to finances.",
+other_spa_sol:"A network management system with a client portal for booking, vouchers, referrals and satisfaction surveys, and an admin panel with scheduling, clients, team and commissions, inventory, finances with income statement, campaigns, messaging, locations and reports. Payments by Pix, bank slip and card.",
+other_spa_res:"Every location works the same way and the network sees scheduling, sales and satisfaction together, making it easier to decide where to improve and how to grow with a standard.",
+other_quadras_tag:"Sports venue management",
+other_quadras_h:"Sports court management",
+other_quadras_prob:"Sports courts were losing bookings and money with schedules on paper or in message groups, monthly members without control and a bar with no organized inventory.",
+other_quadras_sol:"A platform for multiple venues with booking through a public link, visual schedule, clients and relationship management, monthly members, finances with income statement, bar and point of sale with inventory and tables, reports, AI, messaging and Pix.",
+other_quadras_res:"Bookings, monthly fees and the bar are now recorded in the same system, with fewer empty slots, fewer forgotten charges and a clear view of each court's results.",
 old_h:"My previous portfolio", old_p:"This was my previous portfolio. I started building it in 2024, at the beginning of my career, by hand, while I was studying and practicing. It has study projects like a Pokédex, a task list, a digital clock, a virtual drum kit and a payslip app in C#. I kept it online because it shows where I started. My main projects above are on another level: complete products, built for real use.", old_btn:"See previous portfolio",
 diff_h:"Biologist + Fullstack Developer",
 diff1:"My focus is development. Biology is only an edge in two areas: educational technology and bioinformatics.",
