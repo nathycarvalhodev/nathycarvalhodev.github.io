@@ -718,7 +718,7 @@ entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("visi
 document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 startTyping();
 
-document.querySelectorAll('[data-slide]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();fetch(a.getAttribute('href')).then(function(r){return r.text()}).then(function(t){var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));var link=document.createElement('a');link.href=url;link.download=a.getAttribute('data-slide');document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000)}).catch(function(){window.open(a.getAttribute('href'),'_blank')})})});
+document.querySelectorAll('[data-slide]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();Promise.all([1,2,3].map(function(n){return fetch(a.getAttribute('href')+'.'+n).then(function(r){return r.ok?r.text():''})})).then(function(parts){return parts.join('')}).then(function(t){var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));var link=document.createElement('a');link.href=url;link.download=a.getAttribute('data-slide');document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000)}).catch(function(){window.open(a.getAttribute('href'),'_blank')})})});
 </script>
 </body>
 </html>
