@@ -29,10 +29,138 @@
   <meta property="og:image" content="https://demo.local/e56102e9-0ad5-41f5-ac3e-ddd8f2b60a0a/id-preview-81032958--e8bb6b66-0820-4524-8cdd-c13a7d8f525b.editor.app-1772470357191.png">
   <meta name="twitter:image" content="https://demo.local/e56102e9-0ad5-41f5-ac3e-ddd8f2b60a0a/id-preview-81032958--e8bb6b66-0820-4524-8cdd-c13a7d8f525b.editor.app-1772470357191.png">
   <meta name="twitter:card" content="summary_large_image">
+
+    <script>
+      // Visão clara como padrão e idioma salvo da demonstração.
+      (function () {
+        try {
+          var tema = localStorage.getItem('sensoria_theme') || 'light';
+          document.documentElement.classList.add(tema);
+          var lang = localStorage.getItem('demoLang_sensoria');
+          document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+        } catch (e) {
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
+    <style>
+      :root { --demo-bar-h: 56px; }
+      html { scroll-padding-top: calc(var(--demo-bar-h) + 8px); }
+      body { padding-top: var(--demo-bar-h); }
+      /* Empurra o chrome fixo do app para baixo da barra de demonstração. */
+      #root .fixed.top-0 { top: var(--demo-bar-h) !important; }
+      #root .fixed.inset-y-0 { top: var(--demo-bar-h) !important; }
+      #root .sticky.top-0 { top: var(--demo-bar-h) !important; }
+      #demo-bar {
+        position: fixed; top: 0; left: 0; right: 0; height: var(--demo-bar-h);
+        z-index: 9999; display: flex; align-items: center; gap: 8px;
+        padding: 6px 12px; box-sizing: border-box; overflow-x: auto; overflow-y: hidden;
+        background: #ffffff; color: #21392a; border-bottom: 2px solid #4a7c59;
+        box-shadow: 0 2px 10px rgba(33, 57, 42, 0.14);
+        font-family: Inter, system-ui, -apple-system, sans-serif; white-space: nowrap;
+        scrollbar-width: none;
+      }
+      #demo-bar::-webkit-scrollbar { display: none; }
+      #demo-bar .demo-bar-label { font-size: 13px; font-weight: 700; color: #4a7c59; }
+      #demo-bar button {
+        -webkit-appearance: none;
+           -moz-appearance: none;
+                appearance: none; cursor: pointer; border-radius: 999px; flex: 0 0 auto;
+        border: 1.5px solid #4a7c59; background: #ffffff; color: #2f4a38;
+        font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1;
+        padding: 9px 14px; transition: background 0.15s, color 0.15s;
+      }
+      #demo-bar button:hover { background: #eef5ef; }
+      #demo-bar button:focus-visible { outline: 3px solid #b8d4bf; outline-offset: 2px; }
+      #demo-bar button[aria-pressed="true"] { background: #4a7c59; color: #ffffff; }
+      #demo-bar .demo-bar-spacer { flex: 1 1 auto; min-width: 4px; }
+      #demo-bar .demo-bar-lang { display: flex; gap: 0; }
+      #demo-bar .demo-bar-lang button { padding: 8px 10px; font-size: 12.5px; }
+      #demo-bar .demo-bar-lang button:first-child { border-radius: 999px 0 0 999px; }
+      #demo-bar .demo-bar-lang button:last-child { border-radius: 0 999px 999px 0; border-left: none; }
+      #demo-bar .demo-bar-account { border-style: dashed; }
+      @media (max-width: 640px) {
+        #demo-bar { gap: 6px; padding: 6px 8px; }
+        #demo-bar .demo-bar-label { display: none; }
+        #demo-bar button { padding: 8px 10px; font-size: 12.5px; }
+      }
+    </style>
   <script id="demo-base-fix">(function(){var base="/sensoria";try{sessionStorage.setItem("demoApp","sensoria")}catch(e){}var u=new URL(location.href);var r=u.searchParams.get("__route");if(r){u.searchParams.delete("__route");history.replaceState(null,"",base+r+(u.search?u.search:"")+u.hash);}if(location.pathname.indexOf(base)===0){var rest=location.pathname.slice(base.length)||"/";history.replaceState(null,"",rest+location.search+location.hash);}})();</script><script type="module" crossorigin src="/sensoria/assets/loader.js"></script>
-  <link rel="stylesheet" crossorigin href="/sensoria/assets/index-BqcrB5z1.css">
+  <link rel="stylesheet" crossorigin href="/sensoria/assets/index-o0yS1Ix6.css">
 <link rel="manifest" href="/sensoria/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/sensoria/registerSW.js"></script></head>
   <body>
+    <nav id="demo-bar" aria-label="Demonstração Sensória">
+      <span class="demo-bar-label" id="demo-bar-label">Visão demo</span>
+      <button type="button" data-visao="admin">Admin</button>
+      <button type="button" data-visao="franqueado">Unidade</button>
+      <button type="button" data-visao="profissional">Profissional</button>
+      <button type="button" data-visao="cliente">Cliente</button>
+      <span class="demo-bar-spacer"></span>
+      <button type="button" class="demo-bar-account" id="demo-bar-account">Trocar conta</button>
+      <span class="demo-bar-lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt">PT</button>
+        <button type="button" data-lang="en">EN</button>
+      </span>
+    </nav>
+    <script>
+      (function () {
+        var homes = {
+          admin: '/admin/dashboard',
+          franqueado: '/franqueado/dashboard',
+          profissional: '/terapeuta/meu-fechamento',
+          cliente: '/app'
+        };
+        var textos = {
+          pt: { label: 'Visão demo', franqueado: 'Unidade', profissional: 'Profissional', cliente: 'Cliente', conta: 'Trocar conta', titulo: 'Trocar de visão' },
+          en: { label: 'Demo view', franqueado: 'Unit', profissional: 'Professional', cliente: 'Client', conta: 'Switch account', titulo: 'Switch view' }
+        };
+        function prefixo() {
+          var conhecidos = ['admin', 'franqueado', 'terapeuta', 'cliente', 'app', 'login', 'agendar', 'clubes', 'totem', 'operador'];
+          var partes = window.location.pathname.split('/').filter(Boolean);
+          for (var i = 0; i < partes.length; i++) {
+            if (conhecidos.indexOf(partes[i]) >= 0) {
+              return i > 0 ? '/' + partes.slice(0, i).join('/') : '';
+            }
+          }
+          return '';
+        }
+        var lang = 'pt';
+        var visao = 'admin';
+        try {
+          lang = localStorage.getItem('demoLang_sensoria') === 'en' ? 'en' : 'pt';
+          var salva = localStorage.getItem('demoVisao_sensoria');
+          if (homes[salva]) visao = salva;
+        } catch (e) { /* mantém padrões */ }
+        var t = textos[lang];
+        document.getElementById('demo-bar-label').textContent = t.label;
+        document.getElementById('demo-bar-account').textContent = t.conta;
+        document.querySelectorAll('#demo-bar [data-visao]').forEach(function (btn) {
+          var v = btn.getAttribute('data-visao');
+          if (t[v]) btn.textContent = t[v];
+          btn.title = t.titulo;
+          btn.setAttribute('aria-pressed', v === visao ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            try {
+              localStorage.setItem('demoVisao_sensoria', v);
+              localStorage.setItem('demoSessao_sensoria', 'on');
+            } catch (e) { /* segue para a home da visão */ }
+            window.location.assign(prefixo() + homes[v]);
+          });
+        });
+        document.getElementById('demo-bar-account').addEventListener('click', function () {
+          window.location.assign(prefixo() + '/login');
+        });
+        document.querySelectorAll('#demo-bar [data-lang]').forEach(function (btn) {
+          var l = btn.getAttribute('data-lang');
+          btn.setAttribute('aria-pressed', l === lang ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            if (l === lang) return;
+            try { localStorage.setItem('demoLang_sensoria', l); } catch (e) { /* ignora */ }
+            window.location.reload();
+          });
+        });
+      })();
+    </script>
     <div id="root"></div>
   </body>
 </html>
